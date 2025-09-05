@@ -1,0 +1,395 @@
+/* =================================================================== */
+/*          1. المتغيرات العامة والأساسيات (Global & Base)             */
+/* =================================================================== */
+:root {
+    --bg-dark: #121212;
+    --bg-light: #1e1e1e;
+    --primary-gold: #d4af37;
+    --secondary-gold: #f0e68c;
+    --text-light: #f5f5f5;
+    --text-dark: #a9a9a9;
+    --border-color: rgba(212, 175, 55, 0.2);
+    --shadow-color: rgba(212, 175, 55, 0.15);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =================================================================== */
+/*                   2. الهيدر والتنقل (Header & Nav)                  */
+/* =================================================================== */
+header {
+    background-color: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary-gold);
+    text-decoration: none;
+    letter-spacing: 1px;
+    line-height: 40px;
+}
+
+.logo span{
+
+font-size: 20px;
+
+
+}
+
+
+.social-header {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-header a {
+    color: var(--text-light);
+    font-size: 2rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-header a:hover {
+    color: var(--primary-gold);
+    transform: scale(1.2);
+}
+
+/* =================================================================== */
+/*                  3. القسم الرئيسي (Hero Section)                    */
+/* =================================================================== */
+.hero-section {
+    margin-top:60px ;
+    height: 100vh;
+    background-image: url('img/1.webp' ); /* ضع رابط صورتك هنا */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    color: #fff;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.hero-content h3 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin: 0 0 1.5rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+   color: white;
+}
+
+
+.hero-content p {
+   
+
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    color: var(--text-light);
+}
+
+.hero-section p{
+    color: white;
+    text-shadow:  10px 3px 4px   white;
+
+}
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.cta-button {
+    background-color: var(--primary-gold);
+    color: var(--bg-dark);
+    font-weight: 700;
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.6rem;
+    transition: all 0.3s;
+    border: 2px solid var(--primary-gold);
+}
+
+.cta-button:hover {
+    background-color: transparent;
+    color: var(--primary-gold);
+    transform: scale(1.05);
+}
+
+.cta-button.secondary {
+    background-color: transparent;
+    color: var(--text-light);
+    border-color: var(--text-light);
+}
+
+.cta-button.secondary:hover {
+    background-color: var(--text-light);
+    color: var(--bg-dark);
+}
+
+.cta-button i {
+    margin-left: 8px;
+}
+
+/* =================================================================== */
+/*                  4. قسم "نبذة عنا" و "أعمالنا"                     */
+/* =================================================================== */
+main {
+    padding-top: 4rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 4rem;
+    color: var(--text-light);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-gold);
+    border-radius: 2px;
+}
+
+.about-section, .portfolio-section {
+    padding: 6rem 0;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-text h3 {
+    font-size: 2.5rem;
+    color: var(--primary-gold);
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+}
+
+.about-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    display: block;
+    cursor: pointer;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+/* =================================================================== */
+/*                  5. مودال عرض الصور (Lightbox)                      */
+/* =================================================================== */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.lightbox-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 800px;
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+@keyframes zoom {
+    from {transform:scale(0)}
+    to {transform:scale(1)}
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-lightbox:hover, .close-lightbox:focus {
+    color: #bbb;
+    text-decoration: none;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -50px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+.prev {
+    left: 0;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(212, 175, 55, 0.8);
+}
+
+/* =================================================================== */
+/*                  6. الفوتر (الجزء السفلي)                           */
+/* =================================================================== */
+footer {
+    background-color: #000;
+    color: var(--text-dark);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.copyright {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+/* =================================================================== */
+/*                  7. تعديلات للشاشات الصغيرة (Responsive)            */
+/* =================================================================== */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3rem; }
+    .hero-content p { font-size: 1.6rem; }
+    .about-content { flex-direction: column; }
+    header .container { flex-direction: column; gap: 1rem; }
+}
